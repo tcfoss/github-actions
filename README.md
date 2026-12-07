@@ -226,6 +226,11 @@ coverage:
 
 Set the boolean `upload-to-codecov` input to `true` only when all test suites have run. It defaults to `false`, so partial runs still generate reports without uploading to Codecov. When enabled, the workflow uploads `coverage/Cobertura.xml` and fails if the upload fails. Pass the repository's `CODECOV_TOKEN` secret as `codecov-token` when required by Codecov; this secret is optional for repositories that support tokenless uploads.
 
+When `filter-unreachable-coverage` is enabled, the workflow runs the filter with
+Debug-level logging and uploads an `unreachable-coverage-filter-logs` artifact,
+including on failure when logs are available. Each input artifact has a separate
+log directory containing the filter's exclusion and retention diagnostics.
+
 ## Versioning
 
 This repository uses three tag levels:

@@ -139,6 +139,8 @@ jobs:
                   "--exclude-regex", os.environ["UNREACHABLE_COVERAGE_REGEX"],
                   "--assembly-directory", str(stage.resolve()),
                   "--source-root", str(workspace),
+                  "--log-directory", str((Path("CoverageFilterLogs") / artifact.name).resolve()),
+                  "--log-level", "Debug",
               ]
               subprocess.run(command, check=True)
               processed += 1
@@ -146,6 +148,14 @@ jobs:
           if processed == 0:
               raise SystemExit("Filtering was enabled but no OpenCover reports were processed.")
           PY
+
+      - name: Upload coverage filter logs
+        if: ${{ always() && inputs.filter-unreachable-coverage }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: unreachable-coverage-filter-logs
+          path: CoverageFilterLogs/
+          if-no-files-found: warn
 
       - name: Install reportgenerator
         run: dotnet tool install -g dotnet-reportgenerator-globaltool
